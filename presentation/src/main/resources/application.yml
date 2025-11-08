@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: todo
+  flyway:
+    enabled: false
+  datasource:
+    url: jdbc:mysql://host.docker.internal:13306/task?useSSL=false&serverTimezone=Asia/Tokyo
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: task
+    password: task
+
+mybatis:
+  config-location: classpath:mybatis.xml
+  check-config-location: true
