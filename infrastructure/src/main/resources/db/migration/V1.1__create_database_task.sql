@@ -1,0 +1,1 @@
+create database if not exists task character set utf8mb4;
