@@ -19,6 +19,16 @@ public enum Priority {
         return displayName;
     }
 
+    public static Priority displayNameOf(String displayName) {
+        if (displayName == null) {
+            return null;
+        }
+        return Priority.toList().stream()
+                .filter(p -> p.getDisplayName().equals(displayName))
+                .findFirst()
+                .orElse(null);
+    }
+
     public static List<Priority> toList() {
         return List.of(values());
     }

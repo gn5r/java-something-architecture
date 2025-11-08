@@ -20,6 +20,16 @@ public enum Status {
         return displayName;
     }
 
+    public static Status displayNameOf(String displayName) {
+        if (displayName == null) {
+            return null;
+        }
+        return Status.toList().stream()
+                .filter(s -> s.getDisplayName().equals(displayName))
+                .findFirst()
+                .orElse(null);
+    }
+
     public static List<Status> toList() {
         return List.of(values());
     }
