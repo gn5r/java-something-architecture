@@ -21,7 +21,7 @@ public class TaskRepositoryImpl implements TaskRepository {
 
     @Override
     public List<Task> findAll() {
-        return this.taskEntityMapper.selectAll().stream().map(taskMapper::toDomain).toList();
+        return this.taskEntityMapper.selectAll().stream().map(this.taskMapper::toDomain).toList();
     }
 
     @Override
