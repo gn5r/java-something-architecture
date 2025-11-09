@@ -1,11 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <th:block th:insert="~{common/head :: head}"></th:block>
     <title>タスク管理</title>
 </head>
-<body>
-    
+
+<body class="bg-light">
+    <main class="container p-4">
+        <div class="row">
+            <div class="col">
+                <div class="card">
+                    <div class="card-header">
+                        <a th:href="@{/task/new}" class="btn btn-success">
+                            <i class="bi bi-plus-circle-fill"></i>
+                            タスク追加
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-text">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>タイトル</th>
+                                        <th>優先度</th>
+                                        <th>ステータス</th>
+                                        <th>開始日</th>
+                                        <th>終了日</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="task : ${tasks}">
+                                        <td th:text="${task.id}">1</td>
+                                        <td th:text="${task.title}">課題名</td>
+                                        <td th:text="${task.priority.label}">高</td>
+                                        <td th:text="${task.status.label}">未着手</td>
+                                        <td th:text="${task.startDate}">2024-01-01</td>
+                                        <td th:text="${task.dueDate}">2024-01-31</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
 </body>
+
 </html>
