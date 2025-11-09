@@ -2,7 +2,7 @@ package com.github.gn5r.task.manager.domain.task;
 
 import java.util.List;
 
-public enum Status {
+public enum Status implements LabeledEnum {
 
     NOT_STARTED("未対応"),
     IN_PROGRESS("処理中"),
@@ -10,22 +10,23 @@ public enum Status {
     ON_HOLD("保留"),
     CANCELLED("キャンセル");
 
-    private final String displayName;
+    private final String label;
 
-    private Status(String displayName) {
-        this.displayName = displayName;
+    private Status(String label) {
+        this.label = label;
     }
 
-    public String getDisplayName() {
-        return displayName;
+    @Override
+    public String getLabel() {
+        return label;
     }
 
-    public static Status displayNameOf(String displayName) {
-        if (displayName == null) {
+    public static Status labelOf(String label) {
+        if (label == null) {
             return null;
         }
         return Status.toList().stream()
-                .filter(s -> s.getDisplayName().equals(displayName))
+                .filter(s -> s.getLabel().equals(label))
                 .findFirst()
                 .orElse(null);
     }

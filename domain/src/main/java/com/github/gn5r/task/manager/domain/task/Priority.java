@@ -2,29 +2,30 @@ package com.github.gn5r.task.manager.domain.task;
 
 import java.util.List;
 
-public enum Priority {
+public enum Priority implements LabeledEnum {
 
     LOW("低"),
     MEDIUM("中"),
     HIGH("高"),
     URGENT("緊急");
 
-    private final String displayName;
+    private final String label;
 
-    private Priority(String displayName) {
-        this.displayName = displayName;
+    private Priority(String label) {
+        this.label = label;
     }
 
-    public String getDisplayName() {
-        return displayName;
+    @Override
+    public String getLabel() {
+        return label;
     }
 
-    public static Priority displayNameOf(String displayName) {
-        if (displayName == null) {
+    public static Priority labelOf(String label) {
+        if (label == null) {
             return null;
         }
         return Priority.toList().stream()
-                .filter(p -> p.getDisplayName().equals(displayName))
+                .filter(p -> p.getLabel().equals(label))
                 .findFirst()
                 .orElse(null);
     }
