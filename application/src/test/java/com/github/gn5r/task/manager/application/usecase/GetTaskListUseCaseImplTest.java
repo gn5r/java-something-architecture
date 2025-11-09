@@ -1,13 +1,14 @@
 package com.github.gn5r.task.manager.application.usecase;
 
 import com.github.gn5r.task.manager.application.usecase.dto.TaskDto;
+import com.github.gn5r.task.manager.application.usecase.mapper.ApplicationTaskMapper;
+import com.github.gn5r.task.manager.application.usecase.mapper.ApplicationTaskMapperImpl;
 import com.github.gn5r.task.manager.domain.task.Priority;
 import com.github.gn5r.task.manager.domain.task.Status;
 import com.github.gn5r.task.manager.domain.task.Task;
 import com.github.gn5r.task.manager.domain.task.TaskRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
@@ -24,12 +25,15 @@ class GetTaskListUseCaseImplTest {
     @Mock
     private TaskRepository taskRepository;
 
-    @InjectMocks
+    private ApplicationTaskMapper taskMapper;
+
     private GetTaskListUseCaseImpl taskUseCase;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
+        taskMapper = new ApplicationTaskMapperImpl();
+        taskUseCase = new GetTaskListUseCaseImpl(taskRepository, taskMapper);
     }
 
     @Test
