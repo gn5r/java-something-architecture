@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.github.gn5r.task.manager.domain.task.Task;
 import com.github.gn5r.task.manager.domain.task.TaskRepository;
 import com.github.gn5r.task.manager.infrastructure.mybatis.mapper.TaskEntityMapper;
-import com.github.gn5r.task.manager.infrastructure.task.converter.TaskConverter;
+import com.github.gn5r.task.manager.infrastructure.task.mapper.TaskMapper;
 
 import lombok.RequiredArgsConstructor;
 
@@ -17,10 +17,11 @@ import lombok.RequiredArgsConstructor;
 public class TaskRepositoryImpl implements TaskRepository {
 
     private final TaskEntityMapper taskEntityMapper;
+    private final TaskMapper taskMapper;
 
     @Override
     public List<Task> findAll() {
-        return this.taskEntityMapper.selectAll().stream().map(TaskConverter::toDomain).toList();
+        return this.taskEntityMapper.selectAll().stream().map(taskMapper::toDomain).toList();
     }
 
     @Override
